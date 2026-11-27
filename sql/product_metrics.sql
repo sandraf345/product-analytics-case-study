@@ -88,17 +88,17 @@ SELECT
     users_completed_funnel,
 
     ROUND(
-        100.0 * users_viewed_and_carted / users_viewed,
+        100.0 * users_viewed_and_carted / NULLIF(users_viewed, 0),
         2
     ) AS view_to_cart_rate,
 
     ROUND(
-        100.0 * users_completed_funnel / users_viewed_and_carted,
+        100.0 * users_completed_funnel / NULLIF(users_viewed_and_carted, 0),
         2
     ) AS cart_to_purchase_rate,
 
     ROUND(
-        100.0 * users_completed_funnel / users_viewed,
+        100.0 * users_completed_funnel / NULLIF(users_viewed, 0),
         2
     ) AS overall_view_to_purchase_rate
 
@@ -207,27 +207,27 @@ SELECT
     users_purchased,
 
     ROUND(
-        100.0 * users_carted / users_viewed,
+        100.0 * users_carted / NULLIF(users_viewed, 0),
         2
     ) AS view_to_cart_rate,
 
     ROUND(
-        100.0 * users_purchased / users_carted,
+        100.0 * users_purchased / NULLIF(users_carted, 0),
         2
     ) AS cart_to_purchase_rate,
 
     ROUND(
-        100.0 * users_purchased / users_viewed,
+        100.0 * users_purchased / NULLIF(users_viewed, 0),
         2
     ) AS view_to_purchase_rate,
 
     ROUND(
-        100.0 * (users_viewed - users_carted) / users_viewed,
+        100.0 * (users_viewed - users_carted) / NULLIF(users_viewed, 0),
         2
     ) AS view_to_cart_dropoff,
 
     ROUND(
-        100.0 * (users_carted - users_purchased) / users_carted,
+        100.0 * (users_carted - users_purchased) / NULLIF(users_carted, 0),
         2
     ) AS cart_to_purchase_dropoff
 

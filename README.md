@@ -4,6 +4,21 @@ A product analytics case study analyzing user behavior across more than 4 millio
 
 The goal of the project is to translate behavioral data into a concrete product opportunity and design an A/B testing framework to evaluate the proposed product change.
 
+## Executive summary
+
+| Metric | Result |
+|---|---:|
+| Raw interaction events | 4,102,283 |
+| Events after exact deduplication | 3,889,128 |
+| Users eligible for retention analysis | 255,728 |
+| Activation rate | 8.25% |
+| Observed return: activated vs. non-activated | 30.07% vs. 7.14% |
+| Sequential view-to-purchase conversion | 5.96% |
+
+**Product opportunity:** Help users discover relevant products earlier in their journey. The proposed personalized discovery module targets early exploration and repeat engagement. A randomized experiment is proposed to validate its effect; no feature was implemented or tested.
+
+![Observed return by activation status](figures/retention.png)
+
 ## Project Objective
 
 The analysis explores three main questions:
@@ -75,6 +90,10 @@ Both stage-reach and chronological sequential funnels were evaluated to distingu
 
 The activation-retention relationship is observational and should not be interpreted as causal.
 
+![Return rate by early exploration depth](figures/exploration.png)
+
+![Sequential user-level funnel](figures/funnel.png)
+
 ## Product Recommendation
 
 Based on the relationship between early product exploration and subsequent return behavior, the proposed intervention is a **personalized product discovery module**.
@@ -116,9 +135,15 @@ With α = 0.05 and 80% statistical power, the estimated required sample is appro
 
 A minimum **14-day enrollment period** is proposed to capture multiple weekly cycles, followed by the necessary observation period for downstream retention measurement.
 
+### Experiment decision criteria
+
+Randomize eligible users before exposure and analyze by assigned group (intention-to-treat). Define eligibility and guardrail tolerances before launch. Evaluate the primary metric only after the enrollment period and full activation window; report absolute and relative effects with confidence intervals. Check assignment balance and instrumentation quality before interpreting results. Consider rollout only if the primary metric improves convincingly and guardrails remain acceptable. Treat secondary metrics as exploratory unless multiplicity is addressed.
+
 ## Limitations
 
 - The dataset covers only one month of activity.
+- The sequential funnel is user-level, not session- or product-level; stages may involve different products and sessions. Equal timestamps are allowed because finer event ordering is unavailable.
+- The activation threshold is a proxy for engagement, not a proven measure of user value.
 - First observed activity does not necessarily represent a user's true first interaction with the product.
 - The data does not include acquisition channel, device, demographics, marketing exposure, or detailed checkout information.
 - Activation and retention relationships are observational rather than causal.
@@ -136,6 +161,11 @@ product-analytics-case-study/
 ├── sql/
 │   └── product_metrics.sql
 │
+├── figures/
+│   ├── retention.png
+│   ├── exploration.png
+│   └── funnel.png
+│
 ├── data/
 │   └── raw dataset (not included)
 │
@@ -152,11 +182,13 @@ Install the required Python packages:
 pip install -r requirements.txt
 ```
 
-Place the raw dataset in the `data/` directory and run:
+Download the October CSV from the dataset source, extract it into `data/2019-Oct.csv`, and open the notebook from the repository root or the `notebooks/` directory:
 
 ```text
 notebooks/01_product_analysis.ipynb
 ```
+
+The SQL file expects an `events` table registered from the cleaned data, as demonstrated in the notebook.
 
 The notebook contains the complete workflow from data preparation and exploratory analysis through activation modeling, SQL funnel analysis, product recommendation, and A/B test design.
 
